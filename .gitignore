@@ -1,0 +1,55 @@
+﻿# Python / notebooks
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Agent / local notes
+CLAUDE.md
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+**/tmp/
+
+# HW1 generated corpora, indexes and outputs
+hw1/pa1-data/
+hw1/pa1-data.zip
+hw1/output_dir/
+hw1/output_dir_compressed/
+hw1/output_dir_ec_compressed/
+hw1/toy_output_dir/
+hw1/dev_output/
+
+# HW2 local training outputs and nested git metadata
+hw2/SelfGNN/.git/
+hw2/SelfGNN/History/
+hw2/SelfGNN/Models/
+hw2/SelfGNN/*.log
+
+# HW3 generated data and caches
+hw3/code/__pycache__/
+hw3/code/data/
+hw3/code/results/*.npy
+hw3/code/results/*.pt
+hw3/code/results/*.pth
+
+# HW4 local runtime data
+hw4/.venv/
+hw4/data/raw_pages/
+hw4/data/snapshots/
+hw4/data/docs/
+hw4/data/hw4.db
+hw4/data/*.jsonl
+hw4/data/*checkpoint*.json
+hw4/logs/
+hw4/data/snapshots.zip

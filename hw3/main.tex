@@ -1,0 +1,501 @@
+% -*- coding: utf-8 -*-
+%-------------------------designed by zcf--------------
+\documentclass[UTF8,a4paper,10pt]{ctexart}
+\usepackage[left=3.17cm, right=3.17cm, top=2.74cm, bottom=2.74cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx,subfig}
+\usepackage{float}
+\usepackage{cite}
+\usepackage{caption}
+\usepackage{enumerate}
+\usepackage{booktabs} %表格
+\usepackage{multirow}
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}  %表格强制换行
+%-------------------------字体设置--------------
+% \usepackage{times} 
+\usepackage{ctex}
+\setCJKmainfont[ItalicFont=Noto Sans CJK SC Bold, BoldFont=Noto Serif CJK SC Black]{Noto Serif CJK SC}
+\newcommand{\yihao}{\fontsize{26pt}{36pt}\selectfont}           % 一号, 1.4 倍行距
+\newcommand{\erhao}{\fontsize{22pt}{28pt}\selectfont}          % 二号, 1.25倍行距
+\newcommand{\xiaoer}{\fontsize{18pt}{18pt}\selectfont}          % 小二, 单倍行距
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}  %三号字
+\newcommand{\xiaosan}{\fontsize{15pt}{22pt}\selectfont}        % 小三, 1.5倍行距
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}            % 四号, 1.5 倍行距
+\newcommand{\banxiaosi}{\fontsize{13pt}{19.5pt}\selectfont}    % 半小四, 1.5倍行距
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}            % 小四, 1.5倍行距
+\newcommand{\dawuhao}{\fontsize{11pt}{11pt}\selectfont}       % 大五号, 单倍行距
+\newcommand{\wuhao}{\fontsize{10.5pt}{15.75pt}\selectfont}    % 五号, 单倍行距
+%-------------------------章节名----------------
+\usepackage{ctexcap} 
+\CTEXsetup[name={,、},number={ \chinese{section}}]{section}
+\CTEXsetup[name={（,）},number={\chinese{subsection}}]{subsection}
+\CTEXsetup[name={,.},number={\arabic{subsubsection}}]{subsubsection}
+%-------------------------页眉页脚--------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{\kaishu \leftmark}
+% \chead{}
+\rhead{\kaishu 信息检索功能设计文档}
+\lfoot{}
+\cfoot{\thepage}
+\rfoot{}
+\renewcommand{\headrulewidth}{0.1pt}  
+\renewcommand{\footrulewidth}{0pt}%去掉横线
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}%标题横线
+\newcommand{\HRulegrossa}{\rule{\linewidth}{1.2mm}}
+%-----------------------伪代码------------------
+\usepackage{algorithm}  
+\usepackage{algorithmicx}  
+\usepackage{algpseudocode}  
+\floatname{algorithm}{Algorithm}  
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}  
+\renewcommand{\algorithmicensure}{\textbf{Output:}} 
+\usepackage{lipsum}  
+\makeatletter
+\newenvironment{breakablealgorithm}
+  {% \begin{breakablealgorithm}
+  \begin{center}
+     \refstepcounter{algorithm}% New algorithm
+     \hrule height.8pt depth0pt \kern2pt% \@fs@pre for \@fs@ruled
+     \renewcommand{\caption}[2][\relax]{% Make a new \caption
+      {\raggedright\textbf{\ALG@name~\thealgorithm} ##2\par}%
+      \ifx\relax##1\relax % #1 is \relax
+         \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##2}%
+      \else % #1 is not \relax
+         \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##1}%
+      \fi
+      \kern2pt\hrule\kern2pt
+     }
+  }{% \end{breakablealgorithm}
+     \kern2pt\hrule\relax% \@fs@post for \@fs@ruled
+  \end{center}
+  }
+\makeatother
+%------------------------代码-------------------
+\usepackage{xcolor} 
+\usepackage{listings} 
+\lstset{ 
+breaklines,%自动换行
+basicstyle=\small,
+escapeinside=``,
+keywordstyle=\color{ blue!70} \bfseries,
+commentstyle=\color{red!50!green!50!blue!50},% 
+stringstyle=\ttfamily,% 
+extendedchars=false,% 
+linewidth=\textwidth,% 
+numbers=left,% 
+numberstyle=\tiny \color{blue!50},% 
+frame=trbl% 
+rulesepcolor= \color{ red!20!green!20!blue!20} 
+}
+%------------超链接----------
+\usepackage[colorlinks,linkcolor=black,anchorcolor=blue]{hyperref}
+%------------------------TODO-------------------
+\usepackage{enumitem,amssymb}
+\newlist{todolist}{itemize}{2}
+\setlist[todolist]{label=$\square$}
+% for check symbol 
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+\newcommand{\done}{\rlap{$\square$}{\raisebox{2pt}{\large\hspace{1pt}\cmark}}\hspace{-2.5pt}}
+\newcommand{\wontfix}{\rlap{$\square$}{\large\hspace{1pt}\xmark}}
+%------------------------水印-------------------
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+
+\newcommand{\watermark}[3]{\AddToShipoutPictureBG{
+\parbox[b][\paperheight]{\paperwidth}{
+\vfill%
+\centering%
+\tikz[remember picture, overlay]%
+  \node [rotate = #1, scale = #2] at (current page.center)%
+    {\textcolor{gray!80!cyan!30!magenta!30}{#3}};
+\vfill}}}
+
+% ═══════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── Title ──
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{NKU.png}\\[1cm]    
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{计\ \ 算\ \ 机\ \ 学\ \ 院}}}\\[0.5cm]
+    \textsc{\Large \textbf{信息检索课程功能设计文档}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries 基于自监督图神经网络的序列推荐系统}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE 刘华彬\kaishu{\ \ \ \ }}\\[0.5cm]
+    \textsc{\LARGE \kaishu{学号\ :\ 2411238}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 计算机科学与技术}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\newpage
+\setcounter{page}{1}
+
+% ═══════════════════════════════════════════════════════════════
+\section{背景与意义}
+
+随着互联网信息规模的指数级增长，用户在海量商品与内容面前面临严重的"信息过载"问题。
+信息检索系统已不仅限于传统的文档匹配，现代应用场景中，个性化推荐已成为信息检索领域
+最核心的研究方向之一。序列推荐（Sequential Recommendation）通过建模用户随时间
+演变的行为序列，预测用户下一个最可能感兴趣的物品，将推荐问题转化为一种"动态信息
+检索"任务。
+
+现有的序列推荐方法面临两个关键挑战。\textbf{第一，短期协同信号的缺失。}
+大多数序列模型（如 SASRec、BERT4Rec）仅关注单个用户的行为历史，忽略了同一时间段内
+不同用户之间的协同行为模式。\textbf{第二，行为数据中的噪声干扰。}现实世界的用户
+行为包含大量的随机点击、误触或非理性选择，这些噪声数据严重干扰了模型对用户真实
+偏好的学习。
+
+Liu 等人在 SIGIR 2024 发表的 SelfGNN 模型\cite{liu2024selfgnn} 针对上述问题
+提出了有效的解决方案：通过时间切片图协同编码捕获群体短期信号，通过 GRU 与多头
+自注意力实现多粒度长期兴趣建模，并通过个性化自监督损失进行噪声过滤，在多个公开
+数据集上取得了当时最优的性能表现。
+
+本工作的核心是构建一个易于演示与复现的序列推荐原型（Demo），主要贡献在于将 SelfGNN~\cite{liu2024selfgnn} 从原有的 TensorFlow 实现完整迁移至 PyTorch 生态，以提升代码的可读性与可扩展性。同时，为了满足快速演示的需求并兼顾计算量的削减，在原架构基础上进行了两项面向效率的简化：一是轻量化配置，将时间切片数与注意力头数分别由 8 和 16 缩减为 3 和 4，在保留核心建模能力的前提下显著降低参数量，使模型可在单张消费级 GPU 上快速运行；二是训练策略简化，以随机负采样替代论文中的复杂负采样方案，从而加快训练速度，且仍保持良好的去噪效果。该原型系统可为学术研究、教学演示以及中小规模业务场景的快速验证提供支撑。
+
+% ═══════════════════════════════════════════════════════════════
+\section{现状分析}
+
+在推荐系统领域，主流的序列推荐方法可归纳为以下几类：
+
+\textbf{传统协同过滤。}矩阵分解（如 BPR-MF）和基于物品的协同过滤（ItemKNN）是最
+经典的范式，通过分解用户-物品交互矩阵或计算物品共现来生成推荐。这类方法简单高效，
+但完全忽略了交互的时序信息，无法建模用户兴趣的动态演化。
+
+\textbf{深度序列模型。}以 GRU4Rec\cite{hidasi2016session}、SASRec\cite{kang2018self} 和
+BERT4Rec\cite{sun2019bert4rec} 为代表，分别采用循环神经网络、单向自注意力
+和双向自注意力对用户行为序列进行建模。这些方法在捕捉长程依赖方面表现优异，
+但本质上仍是个体序列建模，缺乏对群体协同模式的利用。
+
+\textbf{图神经网络推荐。}NGCF\cite{wang2019neural} 和
+LightGCN\cite{he2020lightgcn} 通过在用户-物品二分图上进行消息传递来嵌入协同
+信号。这类方法擅长捕获高阶连通性，但将所有历史交互压缩为单一静态图，
+丢失了时序演化信息。SURGE\cite{chang2021sequential} 尝试构建动态图以
+融入时序信息，但未显式处理行为噪声。
+
+\textbf{自监督推荐。}SGL\cite{wu2021self} 通过图结构的数据增强（随机节点丢失、
+边丢弃）构造对比视图，CLSR\cite{xie2022contrastive} 则将对比学习引入序列
+推荐。然而这些方法采用随机扰动，可能破坏原始图结构的语义完整性，
+且未针对用户个性化差异进行去噪。
+
+表~\ref{tab:comparison} 从上述六个维度对现有代表性方法进行了系统比较。
+
+\begin{table}[H]
+  \centering
+  \caption{现有序列推荐方法功能对比}
+  \label{tab:comparison}
+  \begin{tabular}{lccccc}
+  \toprule
+  \textbf{方法} & \textbf{时序建模} & \textbf{协同信号} & \textbf{群体短期} & \textbf{噪声过滤} & \textbf{个性化} \\
+  \midrule
+  BPR-MF        & \xmark & \cmark & \xmark & \xmark & \xmark \\
+  GRU4Rec       & \cmark & \xmark & \xmark & \xmark & \xmark \\
+  SASRec        & \cmark & \xmark & \xmark & \xmark & \xmark \\
+  BERT4Rec      & \cmark & \xmark & \xmark & \xmark & \xmark \\
+  LightGCN      & \xmark & \cmark & \xmark & \xmark & \xmark \\
+  SGL           & \xmark & \cmark & \xmark & \cmark & \xmark \\
+  SURGE         & \cmark & \cmark & \cmark & \xmark & \xmark \\
+  \textbf{本设计} & \cmark & \cmark & \cmark & \cmark & \cmark \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+综合对比可见，现有方法在上述维度各有侧重，但大多存在一定短板。
+SelfGNN\cite{liu2024selfgnn} 首次将时间切片图协同编码、多粒度长期兴趣建模
+和个性化自监督去噪统一于单一框架，在多个公开数据集上取得了显著的性能提升。
+本设计以 SelfGNN 为核心参考架构，通过轻量化配置与工程优化，在保留其核心建模
+能力的同时提升了系统的实用性与可复现性。
+
+% ═══════════════════════════════════════════════════════════════
+\section{方案设计}
+
+本系统采用一种端到端的深度神经网络架构，整体处理流程如图~\ref{fig:pipeline} 所示。
+系统由四个核心功能模块构成：\textbf{（1）时间切片图构建模块、}
+\textbf{（2）短期图协同编码模块、}
+\textbf{（3）多粒度长期建模模块、}
+\textbf{（4）个性化自监督去噪模块。}
+以下是各模块的功能职责和模块间数据流。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{code/results/pipeline.png}
+  \caption{系统总体架构（Pipeline）}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{时间切片图构建模块}
+
+\textbf{功能：}将原始的用户-物品交互记录按照时间戳划分为多个等时长区间，每个区间生成
+一个二部图（user-item bipartite graph），反映该时段内的短期协同关系。
+
+\textbf{输入：}全体交互三元组 $(u, i, t)$，表示用户 $u$ 在时刻 $t$ 与物品 $i$ 发生交互。
+\textbf{输出：}$T$ 个稀疏邻接矩阵 $\{\mathbf{A}_1, \mathbf{A}_2, \dots, \mathbf{A}_T\}$，
+其中 $\mathbf{A}_t \in \mathbb{R}^{|\mathcal{U}| \times |\mathcal{I}|}$。
+每条边以二进制值表示交互是否存在。
+
+\textbf{设计考量：}时间切片数量 $T$ 是一个关键超参数。$T$ 过大导致单图过于稀疏，
+$T$ 过小则失去时序分辨率。本设计默认 $T=3$，并采用等时长（equal-duration）切片策略，
+确保每个时段覆盖大致相当的绝对时间跨度。
+
+\subsection{短期图协同编码模块}
+
+\textbf{功能：}在每个时间切片图上运行 LightGCN 消息传递，学习时段特定的用户和物品
+嵌入表示。
+
+\textbf{输入：}每个时间切片的归一化邻接矩阵 $\tilde{\mathbf{A}}_t$ 以及时段嵌入表
+$\mathbf{E}_t^{(u)} \in \mathbb{R}^{|\mathcal{U}| \times d}$,
+$\mathbf{E}_t^{(v)} \in \mathbb{R}^{|\mathcal{I}| \times d}$。
+\textbf{输出：}各时段的用户/物品潜在表示 $\mathbf{U}_t$, $\mathbf{V}_t$。
+
+传播过程采用二分图交替聚合策略：
+
+\begin{equation}
+  \mathbf{U}_t^{(k+1)} = \tilde{\mathbf{A}}_t \cdot \mathbf{V}_t^{(k)}, \qquad
+  \mathbf{V}_t^{(k+1)} = \tilde{\mathbf{A}}_t^\top \cdot \mathbf{U}_t^{(k)}
+  \label{eq:lightgcn}
+\end{equation}
+
+其中 $k = 0, 1, \dots, K-1$（默认 $K=2$）。每层加入残差连接，
+并将所有层的输出求和得到最终表示：
+$\mathbf{U}_t = \sum_{k=0}^{K} \mathbf{U}_t^{(k)}$。
+
+\subsection{多粒度长期建模模块}
+
+\textbf{功能：}从时段级（period-level）和实例级（instance-level）两个粒度捕捉
+用户长期兴趣。
+
+\textbf{时段级时序融合：}将 $T$ 个时段的用户表示堆叠为时间序列
+$\mathbf{S}_u = [\mathbf{U}_1; \mathbf{U}_2; \dots; \mathbf{U}_T] \in \mathbb{R}^{T \times d}$，
+输入单层 GRU：
+
+\begin{equation}
+  \mathbf{H}_u = \text{GRU}(\mathbf{S}_u)
+  \label{eq:gru}
+\end{equation}
+
+取最后一个隐状态作为长期用户表示 $\mathbf{u}_{\text{long}}$。物品侧同理得到
+$\mathbf{v}_{\text{long}}$。
+
+\textbf{实例级序列编码：}将用户的具体物品交互序列 $\{v_1, v_2, \dots, v_L\}$ 投影为
+$\mathbf{v}_{\text{long}}$ 中的嵌入向量，加入可学习的位置编码后送入多头自注意力层：
+
+\begin{equation}
+  \mathbf{Z} = \text{MultiHeadAttention}(\mathbf{Q}, \mathbf{K}, \mathbf{V})
+  \label{eq:attn}
+\end{equation}
+
+经平均池化得到序列感知的用户表示 $\mathbf{u}_{\text{seq}}$。
+
+\textbf{最终预测得分：}
+\begin{equation}
+  s(u, v) = \langle \mathbf{u}_{\text{long}}, \mathbf{v}_{\text{long}} \rangle
+           + \langle \mathbf{u}_{\text{seq}}, \mathbf{v}_{\text{long}} \rangle
+  \label{eq:pred}
+\end{equation}
+
+\subsection{个性化自监督去噪模块}
+
+\textbf{功能：}以长期视图为教师信号，识别并抑制短期图中的噪声交互，
+同时学习每个用户在不同时段的信息可靠性权重。
+
+对于每个时段 $t$，同时计算短期得分和长期得分（后者固定梯度），
+若两者在正负样本上的打分趋势不一致，则施加惩罚：
+
+\begin{equation}
+  \mathcal{L}_{\text{ssl}} = \frac{1}{T} \sum_{t=1}^{T}
+    \max\!\big(0,\; 1 - w(u,t) \cdot d_{\text{long}} \cdot d_{\text{short}}^{(t)}\big)
+  \label{eq:ssl}
+\end{equation}
+
+其中 $d_{\text{long}} = s_{\text{long}}(u, v^+) - s_{\text{long}}(u, v^-)$ 为长期打分差，
+$d_{\text{short}}^{(t)}$ 为时段 $t$ 的短期打分差。
+个性化权重 $w(u,t)$ 通过三层 MLP 从长短期表示的交互特征中学习：
+
+\begin{equation}
+  w(u,t) = \sigma\!\big(\text{MLP}([\mathbf{u}_{\text{long}} \odot \mathbf{U}_t \;\|\;
+           \mathbf{u}_{\text{long}} \;\|\; \mathbf{U}_t])\big)
+  \label{eq:weight}
+\end{equation}
+
+最终训练目标为 BPR 损失与 SSL 损失的加权和：
+$\mathcal{L} = \mathcal{L}_{\text{BPR}} + \lambda \cdot \mathcal{L}_{\text{ssl}}$。
+
+% ═══════════════════════════════════════════════════════════════
+\section{技术路线}
+
+\subsection{数据预处理}
+
+\textbf{数据源：}以 MovieLens-100K 公开数据集为示例构建原型系统。
+该数据集包含 943 名用户对 1,682 部电影的约 100,000 条评分记录，
+每条记录包含用户 ID、物品 ID、评分值和时间戳。
+
+\textbf{预处理流程如下：}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{核心过滤（5-core filtering）：}迭代移除交互次数少于 5 的用户和物品，
+        确保每个用户/物品有足够的交互用于学习。
+  \item \textbf{时序排序：}按时间戳对所有交互全局排序。
+  \item \textbf{等时长切片：}将时间轴均匀划分为 $T=3$ 个区间，每个区间内的交互构成一个
+        短期二部图 $\mathbf{A}_t$。
+  \item \textbf{序列构造：}对每个用户，将其所有交互按时间排序形成行为序列
+        $\{v_1, v_2, \dots\}$。
+  \item \textbf{时序划分：}采用 leave-one-out 策略，每个用户的最后一次交互作为测试集，
+        倒数第二次作为验证集，其余作为训练集。
+  \item \textbf{邻接矩阵归一化：}对每个 $\mathbf{A}_t$ 做对称归一化：
+        $\tilde{\mathbf{A}}_t = \mathbf{D}_U^{-1/2} \mathbf{A}_t \mathbf{D}_V^{-1/2}$，
+        其中 $\mathbf{D}_U$, $\mathbf{D}_V$ 分别为用户和物品的度矩阵。
+\end{enumerate}
+
+\subsection{模型超参数配置}
+
+系统关键超参数及推荐取值如表~\ref{tab:hyperparams} 所示。
+
+\begin{table}[H]
+  \centering
+  \caption{系统超参数配置}
+  \label{tab:hyperparams}
+  \begin{tabular}{lcl}
+  \toprule
+  \textbf{参数} & \textbf{推荐值} & \textbf{说明} \\
+  \midrule
+  时间切片数 $T$         & 3    & 短期图数量 \\
+  嵌入维度 $d$            & 64   & 用户/物品向量维度 \\
+  GNN 传播层数 $K$        & 2    & LightGCN 层数 \\
+  注意力头数              & 4    & 多头自注意力 \\
+  SSL 损失权重 $\lambda$  & 0.01 & 去噪项正则化系数 \\
+  学习率                  & 1e-3 & Adam 优化器 \\
+  最大序列长度             & 50   & 截断或填充至固定长度 \\
+  Dropout                 & 0.3  & 防止过拟合 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{训练策略}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{批量采样：}每步从有效用户中随机采样 batch 个用户，对每个用户采样
+        1 个正样本（历史交互中的物品）和 1 个负样本（未交互的随机物品）。
+  \item \textbf{损失计算：}BPR 成对损失结合 SSL 去噪损失，联合反向传播。
+  \item \textbf{评估指标：}采用 Hit Rate（HR@K）和 Normalized Discounted
+        Cumulative Gain（NDCG@K），其中 $K \in \{10, 20\}$。
+        排名通过将 1 个正样本与 99 个随机负样本混合排序计算。
+  \item \textbf{早停与存储：}每 5 个 epoch 在验证集上评估，保存 HR@10 最优的模型。
+\end{enumerate}
+
+\subsection{原型系统实验结果}
+
+基于上述技术路线，我们实现了一个简化版原型系统（PyTorch 实现，约 500 行核心代码）
+并在 MovieLens-100K 上进行了训练与评估，以验证系统设计的可行性。
+
+\begin{figure}[H]
+  \centering
+  \subfloat[训练损失曲线]{
+    \includegraphics[width=0.95\textwidth]{code/results/loss.png}
+    \label{fig:loss}
+  }
+  \hfill
+  \subfloat[HR@K 与 NDCG@K 变化]{
+    \includegraphics[width=0.95\textwidth]{code/results/metrics.png}
+    \label{fig:metrics}
+  }
+  \caption{原型系统训练过程}
+  \label{fig:training}
+\end{figure}
+
+如图~\ref{fig:loss} 所示，BPR 损失从 0.695 下降至 0.351（降幅约 50\%），SSL 损失
+亦同步收敛，表明自监督去噪信号有效引导了模型学习。
+图~\ref{fig:metrics} 显示，HR@10 从初始的 0.104 提升至 0.412，
+NDCG@10 从 0.046 提升至 0.220，验证了系统在序列推荐任务上的有效性。
+测试集上最终 HR@10 = 0.398，NDCG@10 = 0.220，HR@20 = 0.563，
+显著优于随机基线（HR@10 $\approx$ 0.01）。
+
+
+
+% ═══════════════════════════════════════════════════════════════
+\section{总结}
+
+本设计受 SelfGNN 论文\cite{liu2024selfgnn}启发，实现了一款基于自监督图神经
+网络的序列推荐原型系统，针对"短期协同信号利用不足""动态兴趣建模不充分"和
+"行为噪声鲁棒性弱"三个核心痛点，在参考原论文技术方案的基础上进行了轻量化与
+工程适应性改进。系统通过时间切片图构建模块捕捉时段级
+协同模式，通过 LightGCN 消息传递实现短期图协同编码，通过 GRU 和多头自注意力
+实现多粒度长期兴趣融合，并通过个性化自监督去噪模块提升模型对噪声数据的鲁棒性。
+
+在 MovieLens-100K 数据集上的原型实验表明，系统能够在有限的计算资源下
+有效学习用户偏好，HR@10 达到 0.398，NDCG@10 达到 0.220。
+
+本设计仍存在若干可改进方向：（1）当前采用等时长切片策略，对于呈长尾分布的
+真实业务数据，基于交互密度的自适应滑动窗口可能更为合理，可保证每个时间片
+拥有大致相等的交互密度，从而提升 GNN 消息传递的稳定性；（2）系统目前未引入物品
+内容特征（如文本描述、海报图像、分类标签等），多模态融合可进一步提升冷启动
+物品（即缺乏历史交互的新商品）的推荐质量，例如通过预训练的视觉或语言模型提取
+物品表示后与协同表示进行跨模态对齐；（3）LightGCN 的全图消息传递在处理千万级
+节点和亿级边的大规模工业图时存在计算效率瓶颈，未来可引入图采样策略（如
+GraphSAINT 或 PinSAGE 的多跳邻居采样）或知识蒸馏技术，将全图 GNN 的知识迁移
+至轻量级双塔模型，以支持低延迟的在线推理部署；（4）当前的自监督去噪模块仅
+利用长短期打分一致性作为监督信号，未来可探索引入更多辅助任务（如交互时间预测、
+物品属性重建等），构建多任务自监督框架以进一步强化表示学习的质量。
+
+\newpage
+
+% ═══════════════════════════════════════════════════════════════
+\begin{thebibliography}{99}
+
+\bibitem{liu2024selfgnn}
+Yuxi Liu, Lianghao Xia, Chao Huang.
+\textit{SelfGNN: Self-Supervised Graph Neural Networks for Sequential Recommendation}.
+In Proceedings of SIGIR, 2024.
+
+\bibitem{hidasi2016session}
+Bal\'azs Hidasi, Alexandros Karatzoglou, Linas Baltrunas, Domonkos Tikk.
+\textit{Session-based Recommendations with Recurrent Neural Networks}.
+In Proceedings of ICLR, 2016.
+
+\bibitem{kang2018self}
+Wang-Cheng Kang, Julian McAuley.
+\textit{Self-Attentive Sequential Recommendation}.
+In Proceedings of ICDM, 2018.
+
+\bibitem{sun2019bert4rec}
+Fei Sun, Jun Liu, Jian Wu, Changhua Pei, Xiao Lin, Wenwu Ou, Peng Jiang.
+\textit{BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer}.
+In Proceedings of CIKM, 2019.
+
+\bibitem{wang2019neural}
+Xiang Wang, Xiangnan He, Meng Wang, Fuli Feng, Tat-Seng Chua.
+\textit{Neural Graph Collaborative Filtering}.
+In Proceedings of SIGIR, 2019.
+
+\bibitem{he2020lightgcn}
+Xiangnan He, Kuan Deng, Xiang Wang, Yan Li, Yongdong Zhang, Meng Wang.
+\textit{LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation}.
+In Proceedings of SIGIR, 2020.
+
+\bibitem{chang2021sequential}
+Jianxin Chang, Chen Gao, Yu Zheng, Yiqun Hui, Yanan Niu, Yang Song,
+Depeng Jin, Yong Li.
+\textit{Sequential Recommendation with Graph Neural Networks}.
+In Proceedings of SIGIR, 2021.
+
+\bibitem{wu2021self}
+Jiancan Wu, Xiang Wang, Fuli Feng, Xiangnan He, Liang Chen, Jianxun Lian,
+Xing Xie.
+\textit{Self-supervised Graph Learning for Recommendation}.
+In Proceedings of SIGIR, 2021.
+
+\bibitem{xie2022contrastive}
+Xu Xie, Fei Sun, Zhaoyang Liu, Jinyang Gao, Bolin Ding, Bin Cui.
+\textit{Contrastive Learning for Sequential Recommendation}.
+In Proceedings of ICDE, 2022.
+
+\end{thebibliography}
+
+\end{document}

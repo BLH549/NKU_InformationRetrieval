@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="search-panel">
+  <h1>南开资源搜索</h1>
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %}
+  <form class="search-form" action="/search" method="get">
+    <input name="q" autocomplete="off" placeholder="输入关键词、短语或通配表达式" required>
+    <select name="mode">
+      <option value="site">站内查询</option>
+      <option value="phrase">短语查询</option>
+      <option value="wildcard">通配查询</option>
+      <option value="document">文档查询</option>
+    </select>
+    <button type="submit">搜索</button>
+  </form>
+  {% if suggestions %}
+  <p class="suggestion-title">{{ suggestion_label }}</p>
+  <div class="suggestions">
+    {% for item in suggestions %}
+      <a href="/search?q={{ item }}&mode=site">{{ item }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+{% if not user %}
+<section class="auth-grid">
+  <form class="box" action="/login" method="post">
+    <h2>登录</h2>
+    <input name="username" placeholder="用户名" required>
+    <input name="password" type="password" placeholder="密码" required>
+    <button type="submit">登录</button>
+  </form>
+  <form class="box" action="/register" method="post">
+    <h2>注册并选择兴趣</h2>
+    <input name="username" placeholder="用户名" required>
+    <input name="password" type="password" placeholder="密码" required>
+    <div class="checks">
+      {% for interest in interests %}
+      <label><input type="checkbox" name="interests" value="{{ interest }}"> {{ interest }}</label>
+      {% endfor %}
+    </div>
+    <button type="submit">注册</button>
+  </form>
+</section>
+{% else %}
+<section class="box">
+  <h2>当前个性化偏好</h2>
+  <p>{{ user.interests or "未设置兴趣，搜索结果按相关性和链接分析排序。" }}</p>
+</section>
+{% endif %}
+{% endblock %}

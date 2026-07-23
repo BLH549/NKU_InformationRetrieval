@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="search-panel compact">
+  <form class="search-form" action="/search" method="get">
+    <input name="q" value="{{ q }}" required>
+    <select name="mode">
+      <option value="site" {% if mode == "site" %}selected{% endif %}>站内查询</option>
+      <option value="phrase" {% if mode == "phrase" %}selected{% endif %}>短语查询</option>
+      <option value="wildcard" {% if mode == "wildcard" %}selected{% endif %}>通配查询</option>
+      <option value="document" {% if mode == "document" %}selected{% endif %}>文档查询</option>
+    </select>
+    <button type="submit">搜索</button>
+  </form>
+</section>
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+<section class="results">
+  {% for item in results %}
+  <article class="result">
+    <h2><a href="{{ item.url }}">{{ item.title | safe }}</a></h2>
+    <p class="url">{{ item.url }}</p>
+    <p>{{ item.snippet | safe }}</p>
+    <div class="meta">
+      <span>score {{ "%.3f"|format(item.score) }}</span>
+      {% if item.file_type %}<span>{{ item.file_type }}</span>{% endif %}
+      {% if item.snapshot_path %}
+        <a href="/snapshot/{{ item.snapshot_path.split('/')[-1] }}">网页快照</a>
+      {% endif %}
+    </div>
+  </article>
+  {% else %}
+  <p class="empty">暂无结果。</p>
+  {% endfor %}
+</section>
+{% endblock %}
